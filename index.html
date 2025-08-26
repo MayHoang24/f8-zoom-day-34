@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>F8 zoom day 34</title>
+        <style>
+            .wrapper {
+                margin: 0 auto;
+                width: 600px;
+            }
+
+            .wrapper a {
+                display: block;
+                text-decoration: none;
+                color: currentColor;
+                padding: 8px 20px 8px 0;
+                transition: background 0.3s;
+            }
+
+            .wrapper a:hover {
+                background: #acacac;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="root"></div>
+        <script
+            crossorigin
+            src="https://unpkg.com/react@18/umd/react.development.js"
+        ></script>
+        <script
+            crossorigin
+            src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"
+        ></script>
+        <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+        <script type="text/babel">
+            const dataApp = [
+                { name: "Counter App", href: "./counter.html" },
+                { name: "Todo list App", href: "./todo.html" },
+                { name: "Profile Card", href: "./profile.html" },
+                { name: "Product List", href: "./product.html" },
+                { name: "Comment System", href: "./comment.html" },
+                { name: "Weather App", href: "./weather.html" },
+            ];
+
+            const index = (
+                <div className="wrapper">
+                    {dataApp.map((item, index) => (
+                        <a key={index} href={item.href}>
+                            {item.name}
+                        </a>
+                    ))}
+                </div>
+            );
+            const root = ReactDOM.createRoot(document.querySelector("#root"));
+            root.render(index);
+        </script>
+    </body>
+</html>
